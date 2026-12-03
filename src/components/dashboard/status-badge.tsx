@@ -10,7 +10,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       <span
-        className={isOperational ? "text-emerald-300" : "text-[var(--hud-orange)]"}
+        className={isOperational ? "text-[var(--hud-cyan-bright)]" : "text-[var(--hud-orange)]"}
       >
         <span aria-hidden="true">{isOperational ? "●" : "○"}</span>{" "}
         {isOperational ? "Operational" : "Not configured"}

@@ -42,6 +42,29 @@ describe("dashboard components", () => {
     expect(time.textContent).toContain("Dec");
   });
 
+  test("updates when the supplied ISO date or timezone changes", () => {
+    const { rerender } = render(
+      <DashboardClock iso="2026-12-03T12:00:00.000Z" timeZone="Asia/Kolkata" />,
+    );
+    const time = screen.getByRole("time");
+
+    rerender(<DashboardClock iso="2026-12-04T00:00:00.000Z" timeZone="UTC" />);
+
+    expect(time.getAttribute("dateTime")).toBe("2026-12-04T00:00:00.000Z");
+    expect(time.textContent).toContain("4 Dec");
+  });
+
+  test("refreshes the displayed time once per minute", () => {
+    vi.setSystemTime(new Date("2026-12-03T12:01:00.000Z"));
+    render(<DashboardClock iso="2026-12-03T12:00:00.000Z" timeZone="UTC" />);
+
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+
+    expect(screen.getByRole("time").getAttribute("dateTime")).toBe("2026-12-03T12:02:00.000Z");
+  });
+
   test("exposes operational and unavailable status text", () => {
     render(<DashboardStatus statuses={statuses} />);
 
