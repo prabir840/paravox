@@ -26,3 +26,14 @@ Verification:
 
 - `npm test -- tests/unit/dashboard-components.test.tsx`: 6 tests passed.
 - `npm run lint`: passed with no errors.
+
+## Remaining review fix
+
+Commit hash: `bd9737c6ea2f7ef14157b78c5e8b19a140409b37`.
+
+Added a dedicated test that keeps the ISO instant unchanged, changes only the timezone, and verifies the formatted output changes.
+
+Verification:
+
+- `npm test -- tests/unit/dashboard-components.test.tsx`: 7 tests passed.
+- `npm run lint`: passed with no errors.
