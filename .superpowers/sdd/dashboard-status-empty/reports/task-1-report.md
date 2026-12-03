@@ -22,3 +22,10 @@ Output: 1 test file passed; 4 tests passed.
 
 - Only the focused Task 1 test was run, as requested; the full typecheck, lint, build, and suite were not run.
 - Data counts, storage, backup, and heartbeat remain unavailable until their planned tables/providers exist.
+
+## Review-fix report
+
+- Added a rejection-path test proving `requireSession()` runs before `getEnvironment()` and its error propagates unchanged.
+- Replaced the shared unavailable-value object with a factory so snapshot DTO fields do not alias.
+- Added `beforeEach` mock clearing for test isolation.
+- Focused test: `npm test -- tests/unit/dashboard-snapshot.test.ts` — 1 test file passed; 5 tests passed.

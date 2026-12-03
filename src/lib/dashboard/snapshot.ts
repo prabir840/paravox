@@ -34,23 +34,23 @@ export async function getDashboardSnapshot(): Promise<DashboardSnapshot> {
 
   new Intl.DateTimeFormat("en-IN", { timeZone: timezone });
 
-  const notConfigured: DashboardValue = { state: "not-configured" };
+  const notConfigured = (): DashboardValue => ({ state: "not-configured" });
 
   return {
     timezone,
     nowIso: new Date().toISOString(),
     counts: {
-      folders: notConfigured,
-      pictures: notConfigured,
-      albums: notConfigured,
-      videos: notConfigured,
-      notes: notConfigured,
-      credentials: notConfigured,
-      documents: notConfigured,
+      folders: notConfigured(),
+      pictures: notConfigured(),
+      albums: notConfigured(),
+      videos: notConfigured(),
+      notes: notConfigured(),
+      credentials: notConfigured(),
+      documents: notConfigured(),
     },
     storage: {
-      used: notConfigured,
-      available: notConfigured,
+      used: notConfigured(),
+      available: notConfigured(),
     },
     statuses: {
       database: { state: "operational", detail: "Database reachable" },

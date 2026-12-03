@@ -1,14 +1,15 @@
-import { describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 
-const { environment, requireSessionMock } = vi.hoisted(() => ({
+const { environment, getEnvironmentMock, requireSessionMock } = vi.hoisted(() => ({
   environment: { TIMEZONE: "Asia/Kolkata" },
+  getEnvironmentMock: vi.fn(() => ({ TIMEZONE: "Asia/Kolkata" })),
   requireSessionMock: vi.fn(async () => ({ id: "session-id" })),
 }));
 
 vi.mock("@/lib/env", () => ({
-  getEnvironment: () => environment,
+  getEnvironment: getEnvironmentMock,
 }));
 vi.mock("@/lib/auth/guard", () => ({
   requireSession: requireSessionMock,
@@ -17,6 +18,11 @@ vi.mock("@/lib/auth/guard", () => ({
 import { getDashboardSnapshot } from "@/lib/dashboard/snapshot";
 
 describe("dashboard snapshot", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    getEnvironmentMock.mockReturnValue(environment);
+  });
+
   test("returns the server dashboard contract with unavailable data states", async () => {
     const snapshot = await getDashboardSnapshot();
 
@@ -50,6 +56,14 @@ describe("dashboard snapshot", () => {
     await expect(getDashboardSnapshot()).resolves.toMatchObject({
       timezone: "Asia/Kolkata",
     });
+  });
+
+  test("propagates guard errors before accessing the environment", async () => {
+    const guardError = new Error("Authentication required");
+    requireSessionMock.mockRejectedValueOnce(guardError);
+
+    await expect(getDashboardSnapshot()).rejects.toBe(guardError);
+    expect(getEnvironmentMock).not.toHaveBeenCalled();
   });
 
   test("keeps the canonical timestamp in UTC ISO format", async () => {
