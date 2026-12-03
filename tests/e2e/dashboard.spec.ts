@@ -1,10 +1,19 @@
+import { loadEnvConfig } from "@next/env";
 import { expect, test, type Page } from "@playwright/test";
 
-const hasDashboardCredentials = Boolean(process.env.FIRST_PASSWORD && process.env.SECOND_PASSWORD);
+loadEnvConfig(process.cwd());
+
+function requireCredential(name: "FIRST_PASSWORD" | "SECOND_PASSWORD"): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} is required for authenticated dashboard tests`);
+  }
+  return value;
+}
 
 async function signIn(page: Page) {
-  const firstPassword = process.env.FIRST_PASSWORD;
-  const secondPassword = process.env.SECOND_PASSWORD;
+  const firstPassword = requireCredential("FIRST_PASSWORD");
+  const secondPassword = requireCredential("SECOND_PASSWORD");
 
   await page.goto("/login");
   await page.getByLabel("First password").fill(firstPassword);
@@ -24,7 +33,6 @@ test.describe("dashboard", () => {
   });
 
   test("shows status and empty states at desktop width", async ({ page }) => {
-    test.skip(!hasDashboardCredentials, "Dashboard authentication environment is not configured");
     await page.setViewportSize({ width: 1280, height: 800 });
     await signIn(page);
     await page.goto("/dashboard");
@@ -36,7 +44,6 @@ test.describe("dashboard", () => {
   });
 
   test("does not overflow horizontally on a narrow viewport", async ({ page }) => {
-    test.skip(!hasDashboardCredentials, "Dashboard authentication environment is not configured");
     await page.setViewportSize({ width: 390, height: 844 });
     await signIn(page);
     await page.goto("/dashboard");
@@ -49,7 +56,6 @@ test.describe("dashboard", () => {
   });
 
   test("remains usable with reduced motion", async ({ page }) => {
-    test.skip(!hasDashboardCredentials, "Dashboard authentication environment is not configured");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await signIn(page);
     await page.goto("/dashboard");
