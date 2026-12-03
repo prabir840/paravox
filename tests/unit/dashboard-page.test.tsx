@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 const { getDashboardSnapshotMock } = vi.hoisted(() => ({
@@ -10,6 +11,7 @@ vi.mock("@/lib/dashboard/snapshot", () => ({
 }));
 
 import DashboardPage from "@/app/(vault)/dashboard/page";
+import { proxy } from "@/proxy";
 import { isProtectedPath } from "@/lib/auth/proxy-guard";
 
 const snapshot = {
@@ -72,5 +74,12 @@ describe("dashboard page", () => {
   test("keeps the dashboard protected by the proxy decision", () => {
     expect(isProtectedPath("/dashboard")).toBe(true);
     expect(isProtectedPath("/dashboard/anything")).toBe(true);
+  });
+
+  test("redirects an anonymous dashboard request to login", () => {
+    const response = proxy(new NextRequest("http://localhost/dashboard"));
+
+    expect(response.status).toBe(307);
+    expect(new URL(response.headers.get("location") ?? "").pathname).toBe("/login");
   });
 });
