@@ -54,6 +54,19 @@ describe("dashboard components", () => {
     expect(time.textContent).toContain("4 Dec");
   });
 
+  test("formats the same instant differently for a changed timezone", () => {
+    const { rerender } = render(
+      <DashboardClock iso="2026-12-03T12:00:00.000Z" timeZone="UTC" />,
+    );
+    const time = screen.getByRole("time");
+    const utcText = time.textContent;
+
+    rerender(<DashboardClock iso="2026-12-03T12:00:00.000Z" timeZone="Asia/Kolkata" />);
+
+    expect(time.getAttribute("dateTime")).toBe("2026-12-03T12:00:00.000Z");
+    expect(time.textContent).not.toBe(utcText);
+  });
+
   test("refreshes the displayed time once per minute", () => {
     vi.setSystemTime(new Date("2026-12-03T12:01:00.000Z"));
     render(<DashboardClock iso="2026-12-03T12:00:00.000Z" timeZone="UTC" />);
