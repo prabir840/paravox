@@ -5,7 +5,7 @@ Working checklist for `IMPLEMENTATION_PLAN.md`. Follow the rules in `AGENTS.md`.
 **Marks:** `[ ]` to do · `[/]` in progress · `[x]` done and tested · `[!]` blocked (add the reason)
 **(Owner)** means you must do it yourself; the agent should ask and wait.
 
-**Current phase:** 4 · **Next task:** T4.02
+**Current phase:** 4 · **Next task:** T4.03
 
 ---
 
@@ -58,7 +58,7 @@ Working checklist for `IMPLEMENTATION_PLAN.md`. Follow the rules in `AGENTS.md`.
 ## Phase 4: Universal folders
 
 - [x] T4.01 Migration: `folders` with cycle protection
-- [ ] T4.02 Create, rename and describe
+- [x] T4.02 Create, rename and describe
 - [ ] T4.03 Nested folders, breadcrumbs and path
 - [ ] T4.04 Move folders and reusable folder picker
 - [ ] T4.05 Search, sort and filter

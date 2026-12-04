@@ -1,6 +1,6 @@
 # API_DOCUMENTATION.md: PARAVOX
 
-> **Planned API.** None of this is implemented yet. Update this file when routes are built.
+> Private application API. Folder create/update routes are implemented; remaining endpoints are planned.
 
 Private API for the PARAVOX app only. It is not a public API.
 
@@ -31,6 +31,7 @@ Private API for the PARAVOX app only. It is not a public API.
 | 413 | `file_too_large`, `storage_budget_exceeded` |
 | 429 | `rate_limited` |
 | 502 | `provider_error` |
+| 503 | `storage_unavailable` |
 | 500 | `internal_error` |
 
 ## 2. Authentication
@@ -48,11 +49,11 @@ Private API for the PARAVOX app only. It is not a public API.
 
 | Method and path | Purpose |
 |---|---|
-| `GET /folders?parentId=&q=&sort=` | List or search folders |
-| `POST /folders` | Create: `{ name, parentId?, description? }` |
+| `GET /folders?parentId=&q=&sort=` | List or search folders (planned; the protected folder page currently reads root folders server-side) |
+| `POST /folders` | Create a root folder: `{ name, description? }` (implemented) |
 | `GET /folders/:id` | Details and breadcrumbs |
 | `GET /folders/:id/items?type=&sort=` | Contents (`root` allowed as ID) |
-| `PATCH /folders/:id` | Rename, describe, move, visibility |
+| `PATCH /folders/:id` | Rename and describe: `{ name?, description? }` (implemented); move and visibility are planned |
 | `DELETE /folders/:id` | Body: `{ mode: "move", targetId }` or `{ mode: "delete", confirm: true }` |
 | `PUT /folders/:id/cover` | `{ mediaId }` or a completed upload reference |
 | `DELETE /folders/:id/cover` | Restore default |

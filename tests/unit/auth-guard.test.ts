@@ -5,7 +5,9 @@ describe("authentication route guard", () => {
   it("protects vault pages and non-auth API routes", () => {
     expect(isProtectedPath("/dashboard")).toBe(true);
     expect(isProtectedPath("/folders/photos")).toBe(true);
+    expect(isProtectedPath("/folders")).toBe(true);
     expect(isProtectedPath("/api/files")).toBe(true);
+    expect(isProtectedPath("/api/folders")).toBe(true);
     expect(isProtectedPath("/api/auth/step-one")).toBe(false);
     expect(isProtectedPath("/login")).toBe(false);
     expect(isProtectedPath("/share/example")).toBe(false);

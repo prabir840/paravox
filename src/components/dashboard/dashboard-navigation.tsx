@@ -11,13 +11,13 @@ const navigationItems: NavigationItem[] = [
   { label: "Videos" },
   { label: "Usernames & Passwords" },
   { label: "Documents" },
-  { label: "Folders" },
+  { label: "Folders", href: "/folders" },
   { label: "Storage Management" },
   { label: "AI Intelligence" },
   { label: "Settings" },
 ];
 
-export function DashboardNavigation() {
+export function DashboardNavigation({ currentHref = "/dashboard" }: { currentHref?: string }) {
   return (
     <nav aria-label="Vault sections" className="border border-cyan-400/25 bg-[var(--hud-panel)]/90 p-4 shadow-[var(--hud-glow-cyan)]">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -27,8 +27,8 @@ export function DashboardNavigation() {
         </div>
         <Link
           href="/dashboard"
-          aria-current="page"
-          className="inline-flex min-h-11 items-center border border-cyan-300/70 bg-cyan-400/10 px-4 py-2 font-semibold text-cyan-100 transition hover:bg-cyan-400/20"
+          aria-current={currentHref === "/dashboard" ? "page" : undefined}
+          className={`inline-flex min-h-11 items-center border px-4 py-2 font-semibold transition ${currentHref === "/dashboard" ? "border-cyan-300/70 bg-cyan-400/10 text-cyan-100" : "border-cyan-400/20 text-cyan-100 hover:border-cyan-300/60 hover:bg-cyan-400/10"}`}
         >
           Dashboard
         </Link>
@@ -38,7 +38,11 @@ export function DashboardNavigation() {
         {navigationItems.map(({ label, href }) => (
           <li key={label}>
             {href ? (
-              <Link href={href} className="block min-h-11 border border-cyan-400/20 px-3 py-2 text-sm text-cyan-100 hover:border-cyan-300/60 hover:bg-cyan-400/10">
+              <Link
+                href={href}
+                aria-current={currentHref === href ? "page" : undefined}
+                className={`block min-h-11 border px-3 py-2 text-sm text-cyan-100 ${currentHref === href ? "border-cyan-300/70 bg-cyan-400/10" : "border-cyan-400/20 hover:border-cyan-300/60 hover:bg-cyan-400/10"}`}
+              >
                 {label}
               </Link>
             ) : (

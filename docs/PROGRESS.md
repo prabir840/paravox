@@ -52,6 +52,11 @@
   references, RLS without public policies, and a serialized recursive cycle
   guard. Migration contract tests pass. The migration was not applied to a
   database because the Supabase CLI is unavailable in this environment.
+- T4.02: protected root-folder listing, creation, rename, and description
+  updates use Zod validation, same-origin mutation checks, session guards, and
+  owner-scoped server repository queries. UI actions and safe error states are
+  covered by focused tests. Live database verification awaits applying T4.01's
+  migration to a development database.
 ## Verification
 
 Verified on 2026-12-04:
@@ -63,6 +68,16 @@ T4.01-specific checks:
 - `npm.cmd run lint`: passed.
 - Full test suite, build, and Playwright were not rerun for this SQL-only task.
 - The migration was not run against PostgreSQL; the Supabase CLI is unavailable.
+
+T4.02-specific checks:
+
+- Focused folder, dashboard-navigation, auth-guard, shared UI, and migration
+  tests: 9 files, 33 tests passed.
+- `npm.cmd run typecheck`: passed.
+- `npm.cmd run lint`: passed.
+- Full test suite, build, and Playwright were not rerun for this task.
+- Live database verification was not run; the migration has not been applied
+  to a development database.
 
 Earlier phase verification:
 
@@ -80,8 +95,8 @@ No production data or secrets were used.
 - T1.12 is complete. The OAuth client variables are configured locally; their values are never logged.
 - T1.13 is complete. The result and delivery recommendation are documented in `docs/DRIVE_SPIKE.md`.
 
-Phase 2 is complete. T3.01 through T3.06 and T4.01 are complete. The next
-task is T4.02: create, rename, and describe folders. At the owner's direction, work
+Phase 2 is complete. T3.01 through T3.06 and T4.01–T4.02 are complete. The next
+task is T4.03: nested folders, breadcrumbs, and paths. At the owner's direction, work
 proceeded past T3.07 because browser verification was consuming excessive time
 and resources. T3.07 remains incomplete and the Phase 3 gate is still open.
 The production build previously could not fetch Google Fonts in this network

@@ -87,7 +87,6 @@ describe("dashboard page", () => {
       "Videos",
       "Usernames & Passwords",
       "Documents",
-      "Folders",
       "Storage Management",
       "AI Intelligence",
       "Settings",
@@ -95,6 +94,9 @@ describe("dashboard page", () => {
       const item = navigationQueries.getByText(label);
       expect(item.closest("[aria-disabled='true']")).not.toBeNull();
     }
+
+    expect(navigationQueries.getByRole("link", { name: "Folders" }).getAttribute("href")).toBe("/folders");
+    expect(screen.getByRole("link", { name: "Open folders" }).getAttribute("href")).toBe("/folders");
   });
 
   test("keeps the dashboard protected by the proxy decision", () => {

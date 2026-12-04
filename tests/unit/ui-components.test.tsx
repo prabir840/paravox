@@ -16,3 +16,9 @@ test("renders the shared HUD components with accessible states", () => {
   expect(screen.getByRole("button", { name: "Working…" }).getAttribute("aria-busy")).toBe("true");
   expect(screen.getByText("Nothing here yet")).toBeDefined();
 });
+
+test("supports a nested card heading level", () => {
+  render(<Card title="Archive" titleLevel={3}>Private records</Card>);
+
+  expect(screen.getByRole("heading", { level: 3, name: "Archive" })).toBeDefined();
+});
