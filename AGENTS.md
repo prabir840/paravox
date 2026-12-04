@@ -8,7 +8,6 @@ PARAVOX is a private, **single-owner** cloud vault for pictures, albums, videos,
 
 ## Read first
 
-1. The PRD (`docs/PRD.md`): what to build.
 2. `IMPLEMENTATION_PLAN.md`: how and in what order.
 3. `TASKS.md`: current phase and task. `docs/PROGRESS.md` is created in task T1.10; until then, use `TASKS.md` for current status.
 

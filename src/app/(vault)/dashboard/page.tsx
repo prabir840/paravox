@@ -1,4 +1,4 @@
-import { DashboardClock, DashboardEmptyStates, DashboardStatus, StatisticCard } from "@/components/dashboard";
+import { DashboardClock, DashboardEmptyStates, DashboardNavigation, DashboardStatus, StatisticCard } from "@/components/dashboard";
 import { Card } from "@/components/ui";
 import { getDashboardSnapshot } from "@/lib/dashboard/snapshot";
 
@@ -28,6 +28,8 @@ export default async function DashboardPage() {
           <DashboardClock iso={snapshot.nowIso} timeZone={snapshot.timezone} />
         </Card>
       </header>
+
+      <DashboardNavigation />
 
       <section aria-labelledby="system-status-heading" className="flex flex-col gap-4">
         <h2 id="system-status-heading" className="hud-label">System status</h2>

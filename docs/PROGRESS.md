@@ -1,7 +1,7 @@
 # PARAVOX progress
 
-**Last updated:** 2026-12-03
-**Current phase:** 3 — Dashboard
+**Last updated:** 2026-12-04
+**Current phase:** 4 — Universal folders
 **Status:** In progress
 
 ## Completed
@@ -32,29 +32,59 @@
 - T2.11: authentication unit and cross-browser Playwright coverage.
 - T3.01: HUD theme tokens, typography roles, focus treatment, and reduced-motion
   baseline applied to the existing app surfaces.
+- T3.02: dependency-free shared HUD components for cards, buttons, dialogs,
+  progress, toasts, and empty states, with focused accessibility tests.
+- T3.03: responsive dashboard navigation for the nine planned vault sections;
+  only the implemented dashboard destination is active, while future sections
+  are clearly marked unavailable until their routes exist.
+- T3.04: server-provided UTC timestamp formatted in the configured timezone,
+  with operational application/database status and explicit unavailable backup
+  and heartbeat states.
+- T3.05: dashboard statistics remain explicitly "Not configured" because the
+  feature tables do not exist yet; snapshot tests prevent fabricated zero or
+  sample counts until those repositories are implemented.
 
+- T3.06: dashboard presents all seven PRD empty states without fabricated
+  content or nonfunctional actions. Focused dashboard page, component, and
+  snapshot tests pass (17 tests).
+- T4.01: append-only migration creates the singleton owner prerequisite,
+  folder metadata, case-insensitive sibling-name uniqueness, same-owner parent
+  references, RLS without public policies, and a serialized recursive cycle
+  guard. Migration contract tests pass. The migration was not applied to a
+  database because the Supabase CLI is unavailable in this environment.
 ## Verification
 
-The following checks pass locally:
+Verified on 2026-12-04:
 
-```text
-npm run typecheck
-npm run lint
-npm test
-npm run build
-npm run audit
-npm run test:e2e
-```
+T4.01-specific checks:
 
-The Playwright smoke test passes in Chromium, Firefox, and WebKit. Unit tests
-cover the environment validator, server-only Supabase client boundary, and
-authentication migration contract. No production data or secrets were used.
+- `npm.cmd test -- tests/unit/folders-migration.test.ts`: passed (3 tests).
+- `npm.cmd run typecheck`: passed.
+- `npm.cmd run lint`: passed.
+- Full test suite, build, and Playwright were not rerun for this SQL-only task.
+- The migration was not run against PostgreSQL; the Supabase CLI is unavailable.
 
+Earlier phase verification:
+
+- `npm.cmd test`: 13 files and 39 tests passed.
+- Focused dashboard tests: 3 files and 17 tests passed.
+- `git diff --check`: passed.
+- `npm.cmd run build`: failed because the environment could not fetch Geist fonts from Google Fonts.
+- Full Playwright suite: did not complete successfully. Authenticated dashboard checks need server configuration that is missing locally.
+- Anonymous dashboard redirect: passed in Chromium and WebKit; the Firefox run did not complete. Responsive and reduced-motion dashboard assertions remain unverified because they require a database-backed session.
+
+No production data or secrets were used.
 ## Current phase
 
 - T1.11 is complete. The result and delivery recommendation are documented in `docs/BLOB_SPIKE.md`.
 - T1.12 is complete. The OAuth client variables are configured locally; their values are never logged.
 - T1.13 is complete. The result and delivery recommendation are documented in `docs/DRIVE_SPIKE.md`.
 
-Phase 2 is complete. T3.01 is complete. The next task is T3.02: shared dashboard
-components.
+Phase 2 is complete. T3.01 through T3.06 and T4.01 are complete. The next
+task is T4.02: create, rename, and describe folders. At the owner's direction, work
+proceeded past T3.07 because browser verification was consuming excessive time
+and resources. T3.07 remains incomplete and the Phase 3 gate is still open.
+The production build previously could not fetch Google Fonts in this network
+environment. T4.01's migration has not yet been exercised against a database;
+the Supabase CLI is not installed here. `docs/DEPLOYMENT.md` and
+`docs/RECOVERY.md` do not exist yet.

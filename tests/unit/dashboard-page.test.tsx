@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { NextRequest } from "next/server";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 const { getDashboardSnapshotMock } = vi.hoisted(() => ({
   getDashboardSnapshotMock: vi.fn(),
@@ -39,6 +39,10 @@ const snapshot = {
 };
 
 describe("dashboard page", () => {
+  afterEach(() => {
+    cleanup();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     getDashboardSnapshotMock.mockResolvedValue(snapshot);
@@ -67,8 +71,30 @@ describe("dashboard page", () => {
     const text = container.textContent ?? "";
 
     expect(text).not.toMatch(/sample|example|IMG_|DSC_|Untitled/i);
-    expect(container.querySelectorAll("a")).toHaveLength(0);
     expect(container.querySelectorAll("button")).toHaveLength(0);
+  });
+
+  test("renders accessible navigation for the planned vault sections", async () => {
+    render(await DashboardPage());
+
+    const navigation = screen.getByRole("navigation", { name: "Vault sections" });
+    const navigationQueries = within(navigation);
+    expect(navigationQueries.getByRole("link", { name: "Dashboard" }).getAttribute("href")).toBe("/dashboard");
+
+    for (const label of [
+      "Notes",
+      "Pictures",
+      "Videos",
+      "Usernames & Passwords",
+      "Documents",
+      "Folders",
+      "Storage Management",
+      "AI Intelligence",
+      "Settings",
+    ]) {
+      const item = navigationQueries.getByText(label);
+      expect(item.closest("[aria-disabled='true']")).not.toBeNull();
+    }
   });
 
   test("keeps the dashboard protected by the proxy decision", () => {

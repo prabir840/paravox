@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   response.cookies.set("paravox_step_one", createStepOneToken(), {
     httpOnly: true,
     maxAge: STEP_ONE_MAX_AGE_SECONDS,
-    path: "/login",
+    path: "/",
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
   });

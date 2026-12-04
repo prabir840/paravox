@@ -5,7 +5,7 @@ Working checklist for `IMPLEMENTATION_PLAN.md`. Follow the rules in `AGENTS.md`.
 **Marks:** `[ ]` to do · `[/]` in progress · `[x]` done and tested · `[!]` blocked (add the reason)
 **(Owner)** means you must do it yourself; the agent should ask and wait.
 
-**Current phase:** 3 · **Next task:** T3.02
+**Current phase:** 4 · **Next task:** T4.02
 
 ---
 
@@ -46,18 +46,18 @@ Working checklist for `IMPLEMENTATION_PLAN.md`. Follow the rules in `AGENTS.md`.
 ## Phase 3: Dashboard
 
 - [x] T3.01 HUD theme tokens and typography
-- [ ] T3.02 Shared components: card, button, dialog, progress, toast, empty state
-- [ ] T3.03 Navigation for the nine sections
-- [ ] T3.04 Date, time and system status
-- [ ] T3.05 Statistics from real data
-- [ ] T3.06 Empty states
-- [ ] T3.07 Responsive and reduced-motion checks
+- [x] T3.02 Shared components: card, button, dialog, progress, toast, empty state
+- [x] T3.03 Navigation for the nine sections
+- [x] T3.04 Date, time and system status
+- [x] T3.05 Statistics from real data
+- [x] T3.06 Empty states
+- [ ] T3.07 Responsive and reduced-motion checks (deferred at owner's direction; Phase 3 gate remains open)
 
 **Gate:** clean empty dashboard, no sample data, no dead buttons.
 
 ## Phase 4: Universal folders
 
-- [ ] T4.01 Migration: `folders` with cycle protection
+- [x] T4.01 Migration: `folders` with cycle protection
 - [ ] T4.02 Create, rename and describe
 - [ ] T4.03 Nested folders, breadcrumbs and path
 - [ ] T4.04 Move folders and reusable folder picker

@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   response.cookies.set("paravox_step_one", "", {
     httpOnly: true,
     maxAge: 0,
-    path: "/login",
+    path: "/",
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
   });

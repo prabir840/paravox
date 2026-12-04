@@ -47,7 +47,7 @@ insert into owners (display_name) values ('Prabir');
 create table folders (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null references owners(id),
-  parent_folder_id uuid references folders(id) on delete restrict,
+  parent_folder_id uuid,
   name text not null check (length(trim(name)) between 1 and 255),
   description text,
   cover_media_id uuid,
@@ -56,11 +56,17 @@ create table folders (
   visibility visibility not null default 'private',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  check (parent_folder_id <> id),
-  check (num_nonnulls(cover_media_id, cover_blob_path) <= 1)
+  unique (owner_id, id),
+  check (parent_folder_id is null or parent_folder_id <> id),
+  check (num_nonnulls(cover_media_id, cover_blob_path) <= 1),
+  foreign key (owner_id, parent_folder_id)
+    references folders(owner_id, id) on delete restrict
 );
-create unique index folders_sibling_name on folders
-  (owner_id, coalesce(parent_folder_id, '00000000-0000-0000-0000-000000000000'::uuid), lower(name));
+create unique index folders_root_name on folders (owner_id, lower(name))
+  where parent_folder_id is null;
+create unique index folders_child_name on folders (owner_id, parent_folder_id, lower(name))
+  where parent_folder_id is not null;
+create index folders_owner on folders (owner_id);
 create index folders_parent on folders (parent_folder_id);
 
 create table albums (
@@ -310,7 +316,7 @@ create function check_folder_cycle() returns trigger
 language plpgsql set search_path = public as $$
 begin
   if new.parent_folder_id is null then return new; end if;
-  perform pg_advisory_xact_lock(hashtext('folders_tree'));
+  perform pg_advisory_xact_lock(hashtextextended('paravox:folders_tree', 0));
   if exists (
     with recursive chain as (
       select id, parent_folder_id from folders where id = new.parent_folder_id
@@ -326,7 +332,7 @@ begin
 end $$;
 
 create trigger folders_no_cycle
-before insert or update of parent_folder_id on folders
+before insert or update of owner_id, parent_folder_id on folders
 for each row execute function check_folder_cycle();
 
 -- Keep updated_at current

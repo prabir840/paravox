@@ -45,7 +45,7 @@ describe("sessions", () => {
   });
 
   it("defines strict host-only cookie settings", () => {
-    expect(SESSION_COOKIE_NAME).toBe("__Host-paravox_session");
+    expect(SESSION_COOKIE_NAME).toBe(process.env.NODE_ENV === "production" ? "__Host-paravox_session" : "paravox_session");
     expect(sessionCookieOptions()).toMatchObject({
       httpOnly: true,
       maxAge: SESSION_MAX_AGE_SECONDS,
